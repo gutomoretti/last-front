@@ -3,7 +3,7 @@ import { Component, computed, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { finalize } from 'rxjs/operators';
 
-import { Product } from './models/product';
+import { Product, ProductPayload } from './models/product';
 import { ProductService } from './services/product.service';
 
 @Component({
@@ -56,8 +56,10 @@ export class AppComponent {
     this.creating.set(true);
     this.errorMessage.set(null);
 
+    const payload = this.productForm.getRawValue() as ProductPayload;
+
     this.productService
-      .createProduct(this.productForm.getRawValue())
+      .createProduct(payload)
       .pipe(finalize(() => this.creating.set(false)))
       .subscribe({
         next: (product) => {
